@@ -1,39 +1,27 @@
 # Frontend Development Guidelines
 
-> Best practices for frontend development in this project.
-
----
-
-## Overview
-
-This directory contains guidelines for frontend development. Fill in each file with your project's specific conventions.
-
----
+The renderer is a React 19 application hosted by Tauri 2. It is an untrusted
+presentation layer: desktop state and operating-system effects remain in Rust.
 
 ## Guidelines Index
 
-| Guide | Description | Status |
-|-------|-------------|--------|
-| [Directory Structure](./directory-structure.md) | Module organization and file layout | To fill |
-| [Component Guidelines](./component-guidelines.md) | Component patterns, props, composition | To fill |
-| [Hook Guidelines](./hook-guidelines.md) | Custom hooks, data fetching patterns | To fill |
-| [State Management](./state-management.md) | Local state, global state, server state | To fill |
-| [Quality Guidelines](./quality-guidelines.md) | Code standards, forbidden patterns | To fill |
-| [Type Safety](./type-safety.md) | Type patterns, validation | To fill |
+| Guide | Executable ownership | Status |
+| --- | --- | --- |
+| [Directory Structure](./directory-structure.md) | Application, feature, shared, transport, and generated-code boundaries | Active |
+| [Component Guidelines](./component-guidelines.md) | UI composition, semantic styling, responsive layout, accessibility | Active |
+| [Hook Guidelines](./hook-guidelines.md) | Query hooks, media subscriptions, effect cleanup | Active |
+| [State Management](./state-management.md) | Local, preference, URL, and server state | Active |
+| [Quality Guidelines](./quality-guidelines.md) | Required commands, tests, and visual checks | Active |
+| [Type Safety](./type-safety.md) | Rust-owned IPC contracts and runtime validation | Active |
 
----
+## Boundary Summary
 
-## How to Fill These Guidelines
+```text
+Feature component -> query hook -> BootstrapTransport -> generated commands -> Rust
+```
 
-For each guideline file:
+Feature code must not import `@tauri-apps/api/core`, parse Rust payloads, or use
+preview fixtures directly. Start with [Type Safety](./type-safety.md) for any
+cross-layer change.
 
-1. Document your project's **actual conventions** (not ideals)
-2. Include **code examples** from your codebase
-3. List **forbidden patterns** and why
-4. Add **common mistakes** your team has made
-
-The goal is to help AI assistants and new team members understand how YOUR project works.
-
----
-
-**Language**: All documentation should be written in **English**.
+All frontend specification text is written in English.

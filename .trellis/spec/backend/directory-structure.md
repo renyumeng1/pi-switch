@@ -1,54 +1,42 @@
-# Directory Structure
-
-> How backend code is organized in this project.
-
----
-
-## Overview
-
-<!--
-Document your project's backend directory structure here.
-
-Questions to answer:
-- How are modules/packages organized?
-- Where does business logic live?
-- Where are API endpoints defined?
-- How are utilities and helpers organized?
--->
-
-(To be filled by the team)
-
----
+# Backend Directory Structure
 
 ## Directory Layout
 
+```text
+src-tauri/
+  migrations/                 append-only SQL owned by the application database
+  capabilities/               minimum renderer permission set
+  src/app/                    composition state and service wiring
+  src/commands/               thin typed Tauri command entry points
+  src/contracts/              IPC DTOs and internal-to-safe error conversion
+  src/infrastructure/database bundled SQLite connection and migrations
+  src/infrastructure/platform port traits, fake, and system adapters
+  src/infrastructure/observability tracing initialization and redaction
+  src/bin/export_bindings.rs   deterministic TypeScript binding exporter
 ```
-<!-- Replace with your actual structure -->
-src/
-├── ...
-└── ...
-```
-
----
 
 ## Module Organization
 
-<!-- How should new features/modules be organized? -->
-
-(To be filled by the team)
-
----
+- Commands validate/extract input, call application services/state, and convert
+  errors. They do not run SQL or invoke operating-system effects directly.
+- Internal domain/application errors remain Rust types. Only `contracts/` maps
+  them to renderer DTOs.
+- Database queries stay behind repositories/database modules.
+- Every operating-system effect is represented by a port trait before an
+  adapter is implemented.
+- `lib.rs` composes Tauri, generated commands, managed state, and fatal startup.
 
 ## Naming Conventions
 
-<!-- File and folder naming rules -->
-
-(To be filled by the team)
-
----
+- Rust modules/files use `snake_case`; types/traits use `PascalCase`.
+- Ports use the `<Capability>Port` suffix; adapters name their environment
+  (`SystemPlatform`, `FakePlatform`).
+- IPC types use the `Dto` suffix and derive Serde/Specta.
+- Stable machine-readable errors use dotted lowercase codes such as
+  `platform.unsupported` and `database.lock_unavailable`.
 
 ## Examples
 
-<!-- Link to well-organized modules as examples -->
-
-(To be filled by the team)
+- Thin command: `src-tauri/src/commands/bootstrap.rs`
+- Adapter boundary: `src-tauri/src/infrastructure/platform/ports.rs`
+- Composition root: `src-tauri/src/lib.rs`

@@ -1,51 +1,46 @@
-# Hook Guidelines
-
-> How hooks are used in this project.
-
----
-
-## Overview
-
-<!--
-Document your project's hook conventions here.
-
-Questions to answer:
-- What custom hooks do you have?
-- How do you handle data fetching?
-- What are the naming conventions?
-- How do you share stateful logic?
--->
-
-(To be filled by the team)
-
----
+# Frontend Hook Guidelines
 
 ## Custom Hook Patterns
 
-<!-- How to create and structure custom hooks -->
+- Name hooks `use<Name>` and keep them next to the boundary they own.
+- Hooks return typed library state rather than rewrapping it into partial local
+  copies without a behavioral reason.
+- Browser subscriptions must be created in an effect and removed in its cleanup.
 
-(To be filled by the team)
-
----
+```tsx
+useEffect(() => {
+  const media = window.matchMedia(COMPACT_QUERY);
+  const update = () => setCompact(media.matches);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
+}, []);
+```
 
 ## Data Fetching
 
-<!-- How data fetching is handled (React Query, SWR, etc.) -->
+TanStack Query owns backend observations. Export stable query keys and obtain the
+transport through context:
 
-(To be filled by the team)
+```ts
+export const bootstrapQueryKey = ['app-bootstrap'] as const;
 
----
+export function useBootstrapQuery() {
+  const transport = useBootstrapTransport();
+  return useQuery({
+    queryKey: bootstrapQueryKey,
+    queryFn: () => transport.getBootstrap(),
+    retry: false,
+    staleTime: 15_000,
+  });
+}
+```
 
-## Naming Conventions
-
-<!-- Hook naming rules (use*, etc.) -->
-
-(To be filled by the team)
-
----
+Startup observations do not retry silently. The page exposes a user-labelled
+refresh action when retry is meaningful.
 
 ## Common Mistakes
 
-<!-- Hook-related mistakes your team has made -->
-
-(To be filled by the team)
+- Do not call generated commands inside a component or a generic React effect.
+- Do not mirror query data into local state; derive display values from the
+  query result.
+- Do not omit subscription cleanup or assume `matchMedia` is static after boot.
