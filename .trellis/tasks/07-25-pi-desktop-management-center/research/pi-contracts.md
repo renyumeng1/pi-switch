@@ -45,6 +45,17 @@
 - A model profile should resolve to a stable provider/model pair. Applying a
   profile changes Pi's effective defaults only after the referenced custom
   provider, model, and secret reference have validated successfully.
+- Pi 0.82 persists default reasoning depth as `defaultThinkingLevel` in scoped
+  settings. Valid values are `off`, `minimal`, `low`, `medium`, `high`, `xhigh`,
+  and `max`; when absent Pi uses `medium` (`docs/settings.md:26-35`,
+  `dist/core/defaults.js:1`). Project settings override the global value, and
+  runtime sessions clamp unsupported levels to the active model's capabilities.
+- Provider-native names are carried by the model-level `thinkingLevelMap`, whose
+  keys remain the seven Pi levels and whose string values are sent to the
+  provider (`pi-ai/README.md:1092-1095`). Thus a provider `ultra` value is
+  represented by `max: "ultra"`, never by saving `defaultThinkingLevel: "ultra"`.
+  The installed 0.82 catalog currently maps `gpt-5.6-sol` `max` to native `max`,
+  so an Ultra override must be explicit rather than inferred from the model ID.
 
 ## Packages Are The Installation Unit
 
@@ -102,4 +113,3 @@
 - Pi can change independently while the GUI is open. Every mutation must re-read
   the affected source, detect conflicts, and ask the user to reload or review a
   diff instead of silently overwriting external edits.
-

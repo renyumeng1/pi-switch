@@ -18,7 +18,10 @@
   "commit": null,
   "pr_url": null,
   "subtasks": [],
-  "children": [],
+  "children": [
+    "07-25-desktop-foundation",
+    "07-25-pi-runtime-model-profiles"
+  ],
   "parent": null,
   "relatedFiles": [],
   "notes": "",
