@@ -1,0 +1,33 @@
+# JavaScript
+node_modules/
+.npm-cache/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Rust / Tauri
+target/
+src-tauri/target/
+src-tauri/binaries/
+src-tauri/icons/android/
+src-tauri/icons/ios/
+
+# Local environment
+.env
+.env.*
+!.env.example
+*.local
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Generated runtime data
+*.db
+*.db-shm
+*.db-wal
+*.log

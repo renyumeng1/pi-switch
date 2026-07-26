@@ -1,0 +1,57 @@
+[package]
+name = "pi-switch"
+description = "Pi Switch desktop backend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "pi_switch_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "pi-switch"
+path = "src/main.rs"
+
+[[bin]]
+name = "export-bindings"
+path = "src/bin/export_bindings.rs"
+required-features = ["binding-export"]
+
+[[bin]]
+name = "pi-switch-secret"
+path = "src/bin/pi_switch_secret.rs"
+required-features = ["secret-sidecar"]
+
+[features]
+default = []
+binding-export = []
+secret-sidecar = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+atomic-write-file = "0.3"
+jsonc-parser = { version = "0.33", features = ["cst", "serde_json"] }
+keyring = { version = "3.6.3", default-features = false, features = ["apple-native", "windows-native"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+specta = { version = "=2.0.0-rc.22", features = ["derive"] }
+specta-typescript = "=0.0.9"
+tauri = { version = "2", features = [] }
+tauri-specta = { version = "=2.0.0-rc.21", features = ["derive", "typescript"] }
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

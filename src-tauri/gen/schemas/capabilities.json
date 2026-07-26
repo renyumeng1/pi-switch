@@ -1,0 +1,1 @@
+{"main-window":{"identifier":"main-window","description":"Core window capability for the Pi Switch application shell","local":true,"windows":["main"],"permissions":["core:default"]}}

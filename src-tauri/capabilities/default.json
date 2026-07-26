@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-window",
+  "description": "Core window capability for the Pi Switch application shell",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
